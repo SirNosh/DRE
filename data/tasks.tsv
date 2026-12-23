@@ -1,0 +1,225 @@
+group	subject	text
+math	algebra	Solve 5x minus 8 equals 27 for x
+math	algebra	Simplify the ratio of two polynomials that share a factor
+math	algebra	Find the vertex of a parabola from its equation
+math	algebra	Two numbers sum to 31 and differ by 7. Find both numbers
+math	algebra	Expand the square of a binomial
+math	algebra	For which slope are two lines perpendicular
+math	algebra	Complete the square to rewrite a quadratic expression
+math	algebra	Find the inverse of the function that triples its input and subtracts 4
+math	algebra	Rewrite an exponential equation using logarithms and solve it
+math	algebra	Determine the sum of the roots of a cubic polynomial
+math	algebra	Work done jointly by two pipes fills a pool in 6 hours. Find each rate
+math	algebra	Find the constant that makes a linear system have no solution
+math	algebra	Evaluate a composite function at x equals 3
+math	algebra	Isolate the variable that appears under a square root
+math	algebra	Find the remainder when a polynomial is divided by x minus 2
+math	algebra	Solve an equation containing the absolute value of x
+math	algebra	Express y in terms of x given an implicit linear relation
+math	algebra	Find the common ratio of a geometric progression from two terms
+math	algebra	A shop marks up a price by 20 percent and then discounts it. Find the original price
+math	algebra	Determine the domain of a rational function
+math	algebra	Solve three linear equations in three unknowns
+math	algebra	Factor a cubic given that x equals 1 is a root
+math	algebra	Find the values of k for which a quadratic has a double root
+math	algebra	Simplify the product of powers with the same base
+math	combinatorics	Count the permutations of the letters in a word with repeated letters
+math	combinatorics	How many ways can 5 people sit in a row if two refuse to sit together
+math	combinatorics	Find the number of subsets of a set with 10 elements
+math	combinatorics	Use the pigeonhole principle to show that two people share a birth month
+math	combinatorics	How many triangles can be formed from the vertices of a decagon
+math	combinatorics	Count the lattice paths that stay below the diagonal
+math	combinatorics	In how many ways can 12 identical balls be placed in 4 labeled boxes
+math	combinatorics	Count the surjective functions from a set of 5 to a set of 3
+math	combinatorics	Find the number of binary strings of length 8 without two adjacent ones
+math	combinatorics	How many ways can a chessboard be tiled with dominoes
+math	combinatorics	Use inclusion and exclusion to count integers avoiding several properties
+math	combinatorics	Count the derangements of 6 objects
+math	combinatorics	How many diagonals does a convex polygon with 9 sides have
+math	combinatorics	Find a recurrence for the number of ways to climb a staircase
+math	combinatorics	How many edges does a complete graph on 7 vertices have
+math	combinatorics	Count the colorings of a cube up to rotation using Burnside
+math	combinatorics	In how many ways can a team of 4 be picked with a designated captain
+math	combinatorics	Find the coefficient of a term in a multinomial expansion
+math	combinatorics	Count the spanning trees of a small graph
+math	combinatorics	How many distinct four digit codes have digits in increasing order
+math	combinatorics	Prove an identity for binomial coefficients by counting in two ways
+math	combinatorics	Count the ways to partition 7 into positive parts
+math	combinatorics	How many matches are played in a round robin among 10 teams
+math	combinatorics	Find the number of ways to distribute 6 distinct gifts among 3 children
+math	number theory	Find the greatest common divisor of 84 and 126
+math	number theory	Solve a linear congruence modulo 13
+math	number theory	Show that there are infinitely many primes
+math	number theory	Find the number of positive divisors of 360
+math	number theory	Compute the last two digits of 7 raised to the 100
+math	number theory	Determine whether 221 is prime
+math	number theory	Find all integer solutions of a linear Diophantine equation
+math	number theory	Use the Euclidean algorithm to express a gcd as a combination
+math	number theory	Find the smallest number leaving remainder 2 when divided by 3, 5 and 7
+math	number theory	Prove that the square root of 2 is irrational
+math	number theory	Compute the Euler totient of 72
+math	number theory	Find the order of 3 modulo 17
+math	number theory	Show that a square leaves remainder 0 or 1 when divided by 4
+math	number theory	Find the sum of all divisors of 28
+math	number theory	Convert 45 from base ten to base two
+math	number theory	Find the highest power of 5 dividing a factorial
+math	number theory	Determine which integers are sums of two squares
+math	number theory	Use the little theorem of Fermat to reduce a large exponent
+math	number theory	Find consecutive integers whose product is 380
+math	number theory	Is 7 a quadratic residue modulo 11
+math	number theory	Find the digit that makes a six digit number divisible by 9
+math	number theory	Find all Pythagorean triples containing 15
+math	number theory	Compute the inverse of 5 modulo 23
+math	number theory	Prove that the product of three consecutive integers is divisible by 6
+math	probability	Find the expected value of the larger of two dice
+math	probability	Compute the variance of a binomial random variable
+math	probability	Two events are independent. Find the chance that both occur
+math	probability	Use Bayes theorem to update a prior after a positive test
+math	probability	Find the probability that a random chord is longer than the radius
+math	probability	A coin is flipped 10 times. Find the probability of exactly 6 heads
+math	probability	Find the probability that a hand of five cards is a flush
+math	probability	Compute the expected number of flips until the first head
+math	probability	Find the density of the sum of two uniform random variables
+math	probability	What is the chance that two people in a room of 23 share a birthday
+math	probability	Find the probability that a random walk returns to zero after 4 steps
+math	probability	An urn is sampled without replacement. Find the chance the third ball is red
+math	probability	Compute the conditional probability of rain given a forecast
+math	probability	Estimate the probability that a normal variable exceeds two standard deviations
+math	probability	Find the expected number of fixed points of a random permutation
+math	probability	Show that the variance of independent variables adds
+math	probability	A dart lands uniformly on a disk. Find the chance it is near the center
+math	probability	Find the stationary distribution of a two state Markov chain
+math	probability	What is the probability that at least one of three alarms fails
+math	probability	Compute the expected winnings in a fair lottery
+math	probability	Find the probability that a random integer below 100 is a multiple of 7
+math	probability	Calculate the chance that a Poisson count equals zero
+math	probability	Find the probability that a gambler is ruined before doubling the stake
+math	probability	Compute the covariance of two dependent indicator variables
+math	algebra	A scale balances 3 identical bags against 12 stones. Find the weight per bag
+matched	algebra	A scale balances 3 identical bags against 12 stones. Describe the bags
+math	algebra	A fare starts at 5 and rises by 2 per mile. Express its total cost
+matched	algebra	A fare starts at 5 and rises by 2 per mile. Review the service
+math	algebra	Solve for the missing value when doubling it and adding 7 gives 19
+matched	algebra	Illustrate a story in which a child aged 7 visits house 19
+math	algebra	Find the common solution to a pair of linear equations
+matched	algebra	Compare the handwriting on a pair of old letters
+math	algebra	A rectangular garden has known area and perimeter. Determine its side lengths
+matched	algebra	A rectangular garden has known area and perimeter. Describe its flowers
+math	algebra	Factor the expression obtained by subtracting one square from another
+matched	algebra	Discuss the composition obtained by placing one canvas beside another
+math	algebra	Two mixtures contain 4 and 9 liters. Determine the unknown concentration after blending
+matched	algebra	Two mixtures contain 4 and 9 liters. Describe the scent after blending
+math	algebra	Which inputs make the product of these two expressions vanish
+matched	algebra	Which ingredients make the flavors of these two dishes stand out
+math	combinatorics	Arrange 6 books on a shelf. Count the orders with two authors adjacent
+matched	combinatorics	Arrange 6 books on a shelf. Describe the artwork on their covers
+math	combinatorics	How many committees can be chosen from 8 volunteers
+matched	combinatorics	What responsibilities can be assigned to 8 volunteers
+math	combinatorics	Count the shortest paths across a grid without passing through the center
+matched	combinatorics	Describe the streets across a district without passing through the center
+math	combinatorics	In how many ways can different beads be arranged on a necklace
+matched	combinatorics	In what colors can different beads be supplied for a necklace
+math	combinatorics	A chef chooses 3 of 7 toppings. Count the distinct selections
+matched	combinatorics	A chef chooses 3 of 7 toppings. Explain the unusual flavors
+math	combinatorics	Count the strings with exactly 4 letters and no repeated neighbors
+matched	combinatorics	Read the sign with exactly 4 letters and describe its typeface
+math	combinatorics	Find the number of distinct pairings of dancers at a ball
+matched	combinatorics	Describe the elaborate costumes of the dancers at a ball
+math	combinatorics	Divide 10 identical tokens among bins. Count every possible allocation
+matched	combinatorics	Divide 10 identical tokens among bins. Describe their metallic finish
+math	number theory	Find the remainder when a large power is divided by 11
+matched	number theory	Find the portrait on the page marked with the numeral 11
+math	number theory	Determine the common divisors of 24 and 36
+matched	number theory	Describe the road signs on routes 24 and 36
+math	number theory	Which positive integers have exactly three distinct prime factors
+matched	number theory	Which historic buildings have exactly three visible entrance doors
+math	number theory	Find the least multiple shared by two repeating cycles
+matched	number theory	Describe the sound shared by two repeating musical motifs
+math	number theory	A clock advances 17 hours from 9. Compute the resulting hour
+matched	number theory	A clock advances 17 hours from 9. Explain the ticking mechanism
+math	number theory	Prove that the sum of consecutive odd numbers is a square
+matched	number theory	Explain how rows of contrasting tiles create a decorative square
+math	number theory	How many trailing zeros appear in the factorial of 50
+matched	number theory	What illustrations appear in the anniversary edition numbered 50
+math	number theory	Identify the last digit of a repeated product of integers
+matched	number theory	Identify the last speaker in a recorded series of interviews
+math	probability	A fair die is rolled twice. Find the chance of a matching pair
+matched	probability	A fair die is rolled twice. Describe its motion on the table
+math	probability	A bag holds 3 red and 5 green marbles. Predict the odds of drawing red
+matched	probability	A bag holds 3 red and 5 green marbles. Describe their surface patterns
+math	probability	Compute the expected payout of a raffle with equally likely tickets
+matched	probability	Describe the printed design of a raffle with equally sized tickets
+math	probability	A fair coin lands heads 4 times. How likely is another head
+matched	probability	A fair coin lands heads 4 times. What image appears on its face
+math	probability	Estimate the risk of rain given that the morning was cloudy
+matched	probability	Describe the smell of rain given that the morning was cloudy
+math	probability	Choose 2 cards without replacement. Find the chance that both are aces
+matched	probability	Choose 2 cards without replacement. Identify the artist who illustrated them
+math	probability	A bus arrives at a random time. Calculate the mean wait
+matched	probability	A bus arrives at a random time. Describe the crowded platform
+math	probability	Of 20 randomly seated guests, how likely are two friends to be neighbors
+matched	probability	Of 20 randomly seated guests, which friends have traveled from overseas
+math	algebra	A rectangle gets 2 units wider as its height halves. When is area unchanged
+matched	algebra	A rectangle gets 2 units wider as its height halves. Which border looks best
+math	algebra	A train travels a fixed distance at unknown speed. Derive its journey time
+matched	algebra	A train travels a fixed distance at unknown speed. Describe its route
+math	algebra	A tank leaks 3 gallons each hour. At what time will 15 remain
+matched	algebra	A tank leaks 3 gallons each hour. What is the label on valve 15
+math	algebra	Where does a straight line intersect a parabola on the coordinate plane
+matched	algebra	Where does a gravel trail cross a stream on the hiking map
+math	algebra	Given a quadratic with roots 2 and 8, recover its middle coefficient
+matched	algebra	Given a manuscript with chapters 2 and 8, summarize its central theme
+math	algebra	Undo the operations in a formula to express the radius in terms of area
+matched	algebra	Undo the alterations in a costume to show the fabric in its original form
+math	algebra	A sequence begins at 4 and triples each step. Write its general term
+matched	algebra	A sequence begins at 4 and triples each step. Describe the narrator's voice
+math	algebra	Determine all real values that satisfy both inequalities at once
+matched	algebra	Suggest some colors that complement both fabrics at once
+math	combinatorics	How many different flags use 3 stripes chosen from 5 colors
+matched	combinatorics	What do the 3 stripes selected from 5 colors symbolize
+math	combinatorics	List the distinct ways to split a class into equally sized groups
+matched	combinatorics	Describe the mood as a class splits into equally sized groups
+math	combinatorics	A code contains 6 digits. Count those that start and end alike
+matched	combinatorics	A code contains 6 digits. Describe how the label is attached
+math	combinatorics	Find the number of handshakes when every guest greets every other guest once
+matched	combinatorics	Describe the custom of handshakes when every guest greets every other guest once
+math	combinatorics	Count the subsets of 9 objects containing no consecutive labels
+matched	combinatorics	Inspect the surfaces of 9 objects carrying hand painted labels
+math	combinatorics	How many routes visit each museum exactly once before returning home
+matched	combinatorics	Which exhibits should visitors see in each museum before returning home
+math	combinatorics	Twelve seats surround a table. Count arrangements up to rotation
+matched	combinatorics	Twelve seats surround a table. Describe the setting for dinner
+math	combinatorics	Make 12 with steps of 1 or 2. How many sequences work
+matched	combinatorics	Record track 12 with takes 1 or 2. Which performance sounds better
+math	number theory	Does a whole number ending in 25 always divide evenly by 5
+matched	number theory	Does a bus route ending in 25 always stop at gate 5
+math	number theory	A bell rings every 7 minutes and another every 9. When do they coincide
+matched	number theory	A bell rings every 7 minutes and another every 9. How do their tones differ
+math	number theory	Can a perfect cube leave this residue after division by 8
+matched	number theory	Can a wooden cube fit through the doorway marked with an 8
+math	number theory	Find the largest whole length that tiles both edges without a gap
+matched	number theory	Find the paint color that matches both edges without a visible seam
+math	number theory	Write 84 as a product of powers of primes
+matched	number theory	Read 84 as a line from an old inventory
+math	number theory	Which pairs of whole numbers have squares summing to 65
+matched	number theory	Which pairs of racing cars have decals referring to 65
+math	number theory	Explain why the product of neighboring integers must be even
+matched	number theory	Explain why the fences of neighboring gardens must be repaired
+math	number theory	How often does the remainder pattern repeat in successive powers of 3
+matched	number theory	How often does the opening melody return in movement 3
+math	probability	A wheel has 8 equal sectors. What fraction of spins land on blue
+matched	probability	A wheel has 8 equal sectors. What shade of blue does it use
+math	probability	Three seeds sprout independently. How likely is at least one success
+matched	probability	Three seeds sprout independently. How does each new shoot look
+math	probability	A sample is drawn uniformly from a population. Estimate its expected size
+matched	probability	A sample is drawn uniformly from a population. Explain how it is stored
+math	probability	A player wins with chance 0.6 each turn. Find the odds of consecutive wins
+matched	probability	A player wins with chance 0.6 each turn. Describe the sound of victory
+math	probability	A randomly chosen door hides a prize. Is switching more favorable
+matched	probability	A randomly chosen door hides a prize. Is its handle made of brass
+math	probability	Determine the average number of trials until a marked ball appears
+matched	probability	Describe the container used during trials until a marked ball appears
+math	probability	A test detects 95 percent of cases. Infer the risk after a positive result
+matched	probability	A test detects 95 percent of cases. Describe the packaging of the kit
+math	probability	Two people pick a weekday independently. How often will their choices coincide
+matched	probability	Two people pick a weekday independently. Why do they prefer certain days

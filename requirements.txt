@@ -1,0 +1,6 @@
+numpy>=2.0
+sympy>=1.13
+safetensors>=0.4
+huggingface_hub>=0.30
+torch>=2.4
+transformers>=5.0

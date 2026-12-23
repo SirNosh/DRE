@@ -1,0 +1,405 @@
+sid	A	B
+0	Creative expression shared by a community through generations	A town celebrates its local painters and musicians
+1	Interpreting human experience through texts and customs	Scholars compare the poems and rituals of ancient peoples
+2	Playthings and pastimes used by children and adults	A family opens a box of blocks and dice
+3	Communication that reaches large audiences at once	Millions watch the same news bulletin or read headlines
+4	Live creative work staged for an audience	Dancers and actors wait backstage for the curtain
+5	Competitive and leisure activities for active participants	Friends spend the weekend at a gym and park
+6	Creative works made for public enjoyment	Fans queue outside galleries and concert venues
+7	Creative expression primarily appreciated through sight	A curator hangs prints beside a bronze figure
+8	Physical wellbeing and regular training habits	A clinic promotes better stamina and a balanced diet
+9	Movement intended to build strength or endurance	A trainer demonstrates a series of squats and lunges
+10	Research into illness and human wellbeing	Investigators study how treatments affect patients across clinics
+11	The practice of diagnosing and treating illness	A physician reviews symptoms before writing a prescription
+12	How food supplies the body with essential substances	A dietitian compares protein and fibre in meals
+13	Preventing disease and improving wellbeing across populations	Officials coordinate vaccination campaigns across an entire city
+14	Personal routines for looking after one's own wellbeing	Someone schedules a quiet break and a restful bath
+15	Notable occurrences and changes in the past	An archive collects eyewitness accounts of major turning points
+16	How people's activities alter their surroundings	A cleared forest gives way to roads and factories
+17	The study of quantities and valid deductions	Symbols express both equations and rules of inference
+18	Distinct fields concerned with numbers and abstract structures	A department divides courses into geometry and calculus
+19	Rules for drawing sound conclusions from premises	A philosopher tests whether an argument is valid
+20	The study of quantities, patterns and abstract structures	Students work through a proof involving numbers and shapes
+21	Investigating living things and the material universe	Researchers observe both ecosystems and moving particles
+22	Study of life and how organisms function	A laboratory examines cells from a growing plant
+23	Research on our planet's rocks, air and water	Geologists collaborate with meteorologists to study a volcano
+24	The living world and landscapes outside human settlements	Birds nest among wildflowers by an untouched stream
+25	Studying the properties and interactions of nonliving matter	A student investigates electricity, motion and chemical reactions
+26	Reasoning about knowledge, values and the mind	A seminar asks how people form beliefs about existence
+27	Inquiry into fundamental questions about reality and ethics	A dialogue explores what it means to live well
+28	Mental processes underlying judgments and decisions	A researcher investigates biases in human reasoning
+29	Human communities and the disciplines that study them	Academics compare family norms and institutions across countries
+30	Systematic study of groups, institutions and human behavior	An economist and a sociologist design a survey
+31	Putting scientific insights to work in practical devices	A prototype converts laboratory discoveries into everyday tools
+32	Cultivation of crops and raising of livestock	A farmer plants grain beside a grazing herd
+33	Processing information through programs and machines	A laptop runs instructions stored in memory
+34	Designing and building solutions to practical technical problems	A team tests whether a new bridge carries traffic
+35	Moving people or goods between locations	A commuter changes from a train to a bus
+36	Human creativity expressed through images, objects or performances	A gallery shows an experimental installation by a sculptor
+37	Using physical laws to understand celestial objects	A telescope reveals how stars radiate energy
+38	Large scale structure and evolution of the universe	A survey maps the cosmic background left after the big bang
+39	Worlds orbiting stars and the processes shaping them	An astronomer compares exoplanet atmospheres with our own
+40	Structure and evolution of gravitationally bound star systems	Astronomers investigate spiral arms in the Milky Way
+41	Extreme radiation and explosive events in outer space	A satellite records gamma rays from a distant burst
+42	Tools and techniques for observing celestial objects	A telescope team calibrates a spectrograph before taking exposures
+43	Energy production and evolution of stars including our sun	Astronomers track changes in the brightness of red giants
+44	Interaction of light with atoms and molecules	A laser traps a cloud of ultracold rubidium
+45	Physical principles behind reactions and molecular bonds	A spectrometer follows the vibrations of a reacting molecule
+46	Collective behavior of large assemblies of particles in solids	A lab examines electronic phases in crystals
+47	Random interactions and collective memory in connected units	Researchers compare spin glasses with models of associative recall
+48	Physical effects at scales between atoms and bulk matter	A tiny device confines electrons inside a narrow wire
+49	How composition and structure determine useful material properties	A metallurgist studies why a new alloy resists cracks
+50	Collections of ultracold particles exhibiting collective wave behavior	A trap holds a dilute Bose Einstein condensate
+51	Easily deformed solids, fluids and complex mixtures	Researchers examine the elasticity of gels and foams
+52	Linking microscopic states to bulk thermal behavior	A scientist derives entropy from a partition function
+53	Charge carriers whose strong interactions dominate a solid	A Mott insulator defies a simple independent particle model
+54	A state that carries electrical current without resistance	A chilled ceramic expels an applied magnetic field
+55	Building machines that can reason, plan or learn	A program recognizes speech and answers questions
+56	The organization of processors, memory and instruction pipelines	A chip designer rearranges cache units on a die
+57	Resources needed to solve problems with algorithms	A theorist compares decision tasks in P and NP
+58	Simulation methods shared by designers, scientists and financial analysts	Software models bridge loads, option prices and fluid flows
+59	Algorithms for reasoning about points, shapes and spatial relationships	A program builds a convex hull around scattered coordinates
+60	Getting machines to analyze and generate human speech or text	A translation program recognizes names and resolves ambiguous pronouns
+61	Keeping digital communications confidential and identities trustworthy	A bank protects private messages and authenticates customers
+62	Recognizing objects and structures in digital images	A camera identifies pedestrians even in a crowded street
+63	How digital tools affect civic and personal life	A community debates the social consequences of automation
+64	Organized records that can be queried and updated	A librarian joins tables using a shared identifier
+65	Many processors working together on a shared workload	Servers divide a large job across several machines
+66	Online collections of searchable scholarly material	An archive offers scanned manuscripts with detailed metadata
+67	Counting and studying finite structures rather than continuous change	A lecture covers graphs and permutations of distinct objects
+68	Organizing information and designing procedures to manipulate it	A developer chooses a heap for efficient sorting
+69	Processing information with alternatives to conventional electronic circuits	A laboratory builds a processor using photons instead of transistors
+70	Abstract machines that recognize strings generated by grammars	A theorist tests which sequences a finite state device accepts
+71	Producing synthetic pictures by rendering virtual scenes	A designer adjusts shaders to make reflections look realistic
+72	Algorithms for strategic choices among competing decision makers	An auction designer studies incentives for truthful bidding
+73	How people use and experience interactive devices	A usability researcher watches volunteers navigate a confusing interface
+74	Finding relevant documents in response to a query	A search engine ranks pages by relevance to keywords
+75	Algorithms that improve predictions using examples	A model trained on past observations classifies unfamiliar inputs
+76	Formal reasoning about the correctness of programs	A proof assistant verifies that code satisfies a specification
+77	Independent decision makers coordinating or competing in shared environments	A fleet of autonomous robots negotiates who handles each task
+78	Combining text, sound and moving images in one presentation	An interactive exhibit mixes narration with clips and captions
+79	Programs designed to solve equations and manipulate formulas	A researcher uses a package to simplify a symbolic expression
+80	Approximating solutions and controlling errors in calculations	A solver refines an estimate until the residual is tiny
+81	Adaptive algorithms inspired by brains and natural selection	A population of artificial networks changes through mutation
+82	How data travels between interconnected devices	A router forwards packets along paths chosen by protocols
+83	Core software that manages hardware and running programs	The kernel schedules processes and allocates memory
+84	Measuring how quickly machines handle workloads	A benchmark reveals bottlenecks in latency and throughput
+85	Notations for expressing instructions that machines can execute	A compiler checks the syntax of a typed function
+86	Designing machines that sense and act in the physical world	An autonomous arm picks up an object with a gripper
+87	Algorithms that transform expressions while preserving exact meaning	A program factors a polynomial without using decimal approximations
+88	Digital generation and manipulation of acoustic signals	A workstation mixes recorded tracks using virtual effects
+89	Practices for designing, testing and maintaining large programs	A development team reviews code before releasing a new version
+90	Patterns of connections among people and shared content	Researchers trace how a rumor spreads through online communities
+91	Feedback mechanisms that regulate a process without manual adjustments	A thermostat uses a sensor to maintain a desired temperature
+92	The study of algorithms, programs and information processing	A department teaches both compiler design and data structures
+93	Statistical methods for testing economic relationships in observed data	A researcher estimates how schooling changes wages using regression
+94	Abstract models of markets and individual choices	An economist derives an equilibrium from consumer preferences
+95	How scarce resources are produced, traded and allocated	A class discusses supply and demand during a shortage
+96	Analyzing recorded voices and other acoustic signals	A microphone system separates a speaker from background noise
+97	Transforming digital pictures and sequences of frames	An editor removes grain and stabilizes shaky footage
+98	Extracting useful information from measured waveforms	A filter removes interference from a noisy time series
+99	Design and analysis of circuits and interconnected electronic devices	A technician tests feedback in a power converter
+100	Gravity as curved spacetime and the earliest quantum universe	A theorist studies cosmic expansion near the initial singularity
+101	Testing fundamental particles by observing energetic collisions	A collider team counts tracks to identify a new boson
+102	Studying quantum fields on a discrete grid of spacetime	A simulation places quarks and gluons on neighboring sites
+103	Connecting elementary particle models with measurable predictions	A researcher predicts a decay rate for collider data
+104	Fundamental interactions explored through abstract particle models	A theorist derives the implications of a new symmetry
+105	Rings in which the order of multiplication is irrelevant	A seminar studies prime ideals inside polynomial rings
+106	Studying shapes defined by systems of polynomial equations	A researcher examines a variety through its coordinate ring
+107	Study of equations involving partial derivatives of unknown functions	A proof establishes regularity for solutions of the heat equation
+108	Using groups to distinguish spaces by holes and loops	A student computes the fundamental group of a torus
+109	Limits, series and equations involving ordinary derivatives	A class solves a differential equation with one independent variable
+110	Counting arrangements and studying finite configurations	A puzzle asks how many distinct seatings are possible
+111	Abstract structures linked by arrows and composition rules	A diagram tracks how functors preserve maps between objects
+112	Functions defined on numbers with real and imaginary parts	A contour integral reveals the residues of a holomorphic function
+113	Studying smooth curved spaces with tools from calculus	A geometer computes curvature along a path on a manifold
+114	How states evolve under a rule through time	A phase portrait shows trajectories settling into an attractor
+115	Spaces of functions and continuous linear transformations	A theorem about Banach spaces is proved using norms
+116	Continuity, convergence and open sets in abstract spaces	A lecturer distinguishes compactness from connectedness using neighborhoods
+117	The structure of sets with associative invertible operations	A proof describes subgroups of the symmetries of a square
+118	Manifolds and knots studied through continuous deformations	A researcher cuts and glues surfaces to classify three dimensional spaces
+119	How ideas about numbers and shapes developed across centuries	A historian traces the origins of calculus through old manuscripts
+120	Algebraic invariants built from vector bundles and chain complexes	A topologist compares a Grothendieck group with cycles modulo boundaries
+121	Formal proofs and the foundations of deductive reasoning	A logician studies the completeness of a system of axioms
+122	Spaces characterized by distances between their points	A geometer compares triangles using bounds on curvature
+123	The study of whole numbers and their divisibility	A researcher studies primes and remainders in integer sequences
+124	Collections of linear transformations closed under algebraic operations	A seminar studies C star structures acting on Hilbert spaces
+125	Choosing actions that minimize a cost under constraints	A planner finds the best trajectory for a moving vehicle
+126	Quantifying uncertainty in outcomes of random experiments	A student works out the chance of drawing a red ball
+127	Deformations of algebraic structures inspired by particle physics	A researcher studies Hopf structures and braid group actions
+128	Abstract systems equipped with addition and multiplication	A lecture covers ideals and modules over noncommutative structures
+129	Realizing abstract symmetries as linear transformations	A group action is expressed by matrices and characters
+130	Manifolds with a closed nondegenerate alternating form	A mathematician studies Hamiltonian motion in phase space
+131	Studying operators through their eigenvalues and related quantities	A researcher examines the resolvent of a linear transformation
+132	Collective order emerging as individual components respond to change	A flock adjusts its formation without a central leader
+133	Deterministic motion highly sensitive to initial conditions	Nearby paths diverge rapidly on a strange attractor
+134	Grids of interacting sites updated by simple local rules	A simulation moves particles between neighboring cells in discrete steps
+135	Ordered structures and solitary waves emerging in nonlinear media	A persistent pulse travels through water without losing its shape
+136	Equations whose many conserved quantities allow exact solutions	A theorist solves a model using the inverse scattering transform
+137	Phenomena where effects are not proportional to their causes	Feedback creates sudden transitions between stable states
+138	Laboratory measurements of the reactions of atomic nuclei	Detectors record fragments produced when ions collide with a target
+139	Mathematical models of the structure of atomic nuclei	A calculation predicts the binding energy of protons and neutrons
+140	Designing machines that steer and energize charged particle beams	Magnets guide bunches of ions around a storage ring
+141	Physical processes governing air currents and moving seawater	A researcher models how winds drive circulation across a basin
+142	Putting physical principles to work in engineered devices	A laboratory turns a discovery about light into a sensor
+143	Small aggregates of atoms or molecules with unusual properties	A beam experiment measures the stability of tiny metal droplets
+144	The structure and interactions of individual atoms	A spectrometer resolves transitions between electron energy levels
+145	Physical principles underlying processes in living organisms	A researcher measures the forces produced by a molecular motor
+146	Motion and forces described without relativistic or quantum effects	A textbook explains how a pendulum swings under gravity
+147	Using simulations to investigate physical systems	A computer models the trajectories of interacting particles
+148	Extracting physical measurements from experimental observations	Researchers fit a curve to detector readings and estimate uncertainty
+149	Teaching and learning the laws of the physical world	A lecturer demonstrates momentum to students using carts
+150	Forces and motion in flowing liquids and gases	A wind tunnel reveals turbulence behind a wing
+151	Using physical measurements to study the interior of Earth	Seismic waves reveal layers beneath the crust
+152	How theories of matter and motion have changed over time	A scholar compares Newton's worldview with that of Einstein
+153	Building instruments to sense and record physical events	A lab calibrates a sensor before collecting particle tracks
+154	Applying radiation and imaging principles in clinical treatment	A specialist calculates the dose delivered by a hospital scanner
+155	The behavior of light as it travels through matter	A lens bends rays to form a sharp image
+156	How ionized gases interact with electromagnetic fields	A magnetic trap confines hot charged particles
+157	Explaining the laws of nature for a general audience	A public talk makes black holes accessible to nonspecialists
+158	How ideas about matter and energy interact with public life	Scientists discuss the social consequences of nuclear research
+159	Fields and charged particles in the region around planets	A probe monitors solar wind entering Earth's magnetosphere
+160	The fundamental laws governing matter, energy and motion	An experiment relates the forces on a body to its acceleration
+161	Modeling living systems with numbers and equations	A researcher predicts microbial growth from measurements in a flask
+162	The chemical building blocks of living organisms	A diagram shows how proteins interact with nucleic acids
+163	How individual cells move, divide and respond to stimuli	A microscope follows white blood corpuscles toward an infection
+164	Analysis of complete sets of genetic material	Researchers compare DNA sequences across many species
+165	Interacting proteins and genes that regulate cellular activity	A pathway diagram shows how enzymes affect one another
+166	Nerve cells underlying perception, learning and memory	Brain activity changes when a person recognizes a familiar object
+167	How inherited traits change across generations of a species	Natural selection alters allele frequencies in a breeding group
+168	Measurement and statistical tools for studying living things	A biologist designs a sampling procedure for a growth experiment
+169	Events carried out by specialized structures inside cells	Vesicles carry newly made proteins from the Golgi apparatus
+170	Groups of specialized cells forming functional body structures	A histologist examines layers of muscle in the heart
+171	Using algorithms and simulations to address financial problems	Software estimates the value of a derivative from simulated prices
+172	Raising, allocating and investing funds over time	A company chooses between borrowing and issuing shares
+173	Formal models of financial contracts and asset values	An analyst derives a differential equation for an option
+174	Choosing and adjusting a mix of investments	A fund rebalances its holdings of stocks and bonds
+175	Determining the fair value of traded financial claims	A bond is valued from discounted future payments
+176	Identifying and limiting exposure to potential losses	A bank stress tests its assets against adverse scenarios
+177	Empirical patterns in the distributions of financial returns	Researchers estimate volatility from historical stock prices
+178	How orders interact to form prices on an exchange	A dealer watches the gap between bids and offers
+179	Using mathematical models to guide financial decisions	An investment desk estimates correlations between asset returns
+180	Behavior of matter and light at microscopic scales	An electron occupies a superposition of possible states
+181	Using data analysis to answer practical research questions	A survey analyst estimates the effect of a new policy
+182	Algorithms and software for fitting models to data	A programmer implements a sampler for posterior inference
+183	Developing principles and procedures for drawing conclusions from data	A new estimator is compared with existing tests for bias
+184	Drawing conclusions about populations from observations	An analyst reports a sample mean and confidence interval
+185	Two teams of champions battle across Summoner's Rift	Riot players push lanes to destroy the opposing Nexus
+186	Managing a household's own income and expenses	A saver builds an emergency fund and pays down debt
+187	Stories recorded for screening in a cinema	A director edits scenes before a film premiere
+188	Interactive entertainment played on screens with controllers	Players explore digital worlds on consoles and computers
+189	The premier professional basketball competition in North America	The Lakers and Celtics meet in a playoff series
+190	A sport played by kicking a ball into a net	The goalkeeper saves a penalty just before stoppage time
+191	The leading professional American football competition	A quarterback leads his franchise to the Super Bowl
+192	Guardians defend the Last City using the Traveler's gifts	A fireteam brings exotic gear into the Vault of Glass
+193	Japanese animated stories for screens of all sizes	Viewers watch a subtitled series adapted from manga
+194	A fantasy tabletop adventure guided by a dungeon master	Players roll a twenty sided die for a saving throw
+195	Scripted bouts between costumed performers in a ring	A WWE crowd cheers when a challenger pins the champion
+196	Guidance about rights and obligations under the law	An attorney explains a tenant's options in a dispute
+197	Practical inventions and advances in digital devices	A reviewer explores the latest innovations in gadgets
+198	Adventurers join the Alliance or Horde in Azeroth	An online guild raids a dungeon near Stormwind
+199	Raising children and caring for their development	A mother and father negotiate bedtime with a toddler
+200	Online adventurers follow the Warrior of Light through Eorzea	Players ride chocobos to meet the Scions in Gridania
+201	George R R Martin's saga of rival houses in Westeros	Readers debate who will sit on the Iron Throne
+202	University teams competing on the American gridiron	A campus crowd cheers for an NCAA bowl victory
+203	Building testable explanations through observation and experiment	Researchers test a hypothesis and publish their evidence
+204	Players cast spells using mana from different lands	A planeswalker summons creatures from a shuffled deck
+205	Teams of heroes seek to destroy the opposing Ancient	Radiant and Dire players compete for control of Roshan
+206	Exiles explore Wraeclast in an online action adventure	A player sockets skill gems and spends orbs in a hideout
+207	A structured plan to improve physical conditioning	A coach alternates strength sessions with endurance workouts
+208	Bound collections of pages meant for reading	A librarian shelves novels and nonfiction volumes
+209	Domestic canines kept as companions	A puppy wags its tail while learning to fetch
+210	Teams of heroes escort payloads and capture objectives	Tracer and Mercy coordinate their abilities on a Blizzard map
+211	Programs transmitted for viewers to watch at home	A family changes channels to catch a new sitcom
+212	Assembling a desktop computer from separate components	Someone installs a motherboard and connects the power supply
+213	Writing instructions for machines in a formal language	A developer debugs a loop in a Python script
+214	Heroes defend Tyria against ancient dragons in an online adventure	Players in the Pact travel from Lion's Arch to Orr
+215	Motor vehicles used for personal travel	A driver takes a sedan to the mechanic
+216	The premier international single seater motorsport championship	A Grand Prix driver pits for fresh tires at Monaco
+217	Maintaining the computers and servers of an organization	An administrator installs updates and manages user accounts
+218	Skaters use sticks to drive a puck into a goal	A goalie blocks a slap shot during a power play
+219	Tabletop contests played with pieces on a marked surface	Friends move tokens around a printed map after rolling dice
+220	Exploring possible long term developments in society	A forecaster imagines how daily life might change next century
+221	Organizing the ceremony and reception for a marriage	A couple books a venue and sends invitations to guests
+222	Garments worn to cover and dress the body	A shopper tries on a jacket and trousers
+223	Traditional tales and customs passed down orally	Elders recount a local legend about a forest spirit
+224	Meals and beverages enjoyed at the table	A menu pairs a main course with a glass of wine
+225	Written works valued for their artistic qualities	A critic compares the style of novels and poems
+226	Traditional stories about gods, heroes and creation	Ancient tales describe the exploits of Zeus and Athena
+227	Widely shared entertainment and trends of everyday life	Fans discuss celebrities, viral memes and hit songs
+228	Customs handed down from one generation to another	Families repeat a familiar ritual each holiday
+229	Decorative or useful objects made by hand	An artisan weaves baskets and embroiders cloth
+230	Public celebrations centered on a theme or season	Crowds fill the streets for a parade and outdoor concerts
+231	Making people laugh through wit and amusement	A comedian delivers the punchline of a joke
+232	Institutions preserving and exhibiting collections for visitors	A curator arranges ancient artifacts behind glass
+233	Social gatherings held to celebrate or have fun	The host welcomes guests with music and refreshments
+234	Writing arranged in verse with imagery and rhythm	A reader recites a sonnet with a familiar rhyme
+235	Traveling shows featuring acrobats and comic performers	A trapeze artist swings above a ring inside a tent
+236	Expressive movement of the body to a rhythm	A choreographer rehearses steps with a ballet troupe
+237	An art made from organized sounds and silence	The orchestra plays a melody with a steady beat
+238	A staged drama performed through singing with orchestral accompaniment	A soprano delivers an aria as the curtain rises
+239	The craft of communicating a narrative to others	A narrator builds suspense around a character's journey
+240	Live dramatic performances presented on a stage	An audience applauds the actors after the final act
+241	The design and planning of buildings	An architect sketches a facade and a floor plan
+242	Sequential pictures and speech balloons used to tell stories	A reader follows illustrated panels featuring a superhero
+243	Making images with lines on a surface	An artist sketches a portrait using charcoal and paper
+244	Creating the illusion of movement from successive images	A cartoonist adjusts keyframes to make a character walk
+245	Creative works built with interactive digital technology	A gallery installation responds to visitors through sensors and projections
+246	Applying colored pigments to make pictures	A brush spreads oil colors across a canvas
+247	Recording images by capturing light with a camera	A photographer adjusts exposure before pressing the shutter
+248	Making three dimensional works by carving or modeling	A chisel reveals a figure inside a block of marble
+249	Objects made for children to play with	A child opens a box of blocks and miniature trucks
+250	Pastimes played by dealing from a shuffled deck	Players hold a hand of hearts, clubs and spades
+251	Small human figures dressed for pretend play	A child brushes a miniature baby's hair
+252	Bringing figures to life with strings or hand movements	A performer makes a marionette bow to the audience
+253	Problems designed to challenge ingenuity and reasoning	A solver fits the last piece into a jigsaw
+254	Adventures in which players act as fictional characters	A group chooses abilities for imaginary heroes before a campaign
+255	Competitive activities performed while flying or falling	Parachutists and glider pilots perform above a field
+256	A gridiron team sport based on advancing an oval ball	A quarterback throws a touchdown pass on fourth down
+257	Motor vehicles competing for the fastest finish	Drivers overtake one another on a closed circuit
+258	A bat and ball sport played around a diamond	A pitcher watches a home run clear the fence
+259	Teams score by shooting a ball through a raised hoop	A guard dribbles down the court and dunks
+260	Recreational travel in small vessels on the water	A family takes a motorboat from a marina
+261	A combat sport involving gloved punches in a ring	The referee counts after a fighter lands an uppercut
+262	Paddling a narrow open craft along waterways	A pair kneels and steers with single bladed paddles
+263	Ascending rock faces or artificial walls using handholds	A belayer keeps the rope taut beneath a steep route
+264	A bat and ball contest played between two wickets	A bowler appeals after a delivery hits the pads
+265	Riding bicycles for transport, competition or pleasure	A peloton pedals uphill in a road race
+266	Catching aquatic animals with a hook or net	An angler casts a line and waits for a bite
+267	A club sport aiming for holes on a course	A player putts across the green to make par
+268	Athletic routines involving balance, flexibility and tumbling	A competitor lands a dismount from the uneven bars
+269	Leisure activities pursued regularly for enjoyment	Someone collects stamps and builds model trains after work
+270	Mounted animals competing to reach the finish first	A jockey guides a thoroughbred around a track
+271	A team sport using sticks with netted heads	A midfielder cradles a ball in a pocket before shooting
+272	A torch relay leads up to an international opening ceremony	Athletes from many nations compete under five interlocking rings
+273	A thirteen player rugby code with a limited tackle count	The side plays the ball after a tackle in the NRL
+274	A fifteen player rugby code with contested possession	A Six Nations side forms a ruck after a lineout
+275	Traveling over water using wind to propel a vessel	A crew trims the mainsail and tacks into the breeze
+276	Gliding over snow on two long narrow runners	A racer weaves through slalom gates on a downhill slope
+277	Moving through water using coordinated arm and leg strokes	A competitor does a flip turn in the pool
+278	A racket sport played across a net on a court	A player serves an ace to win the match
+279	Athletic contests involving running, jumping and throwing	A stadium hosts sprinters, pole vaulters and discus throwers
+280	Traveling on foot at an unhurried pace	A pedestrian strolls down a path after lunch
+281	Recreational and competitive activities on or in the water	Surfers and swimmers head out from the beach
+282	Athletic activities on fast turbulent rivers	A raft and a kayak negotiate steep rapids
+283	Sending programs to a large audience over the air	A station transmits a live show to listeners
+284	The global network that connects computer networks	A browser loads a web page from a distant server
+285	Periodical publications with articles and photographs	A glossy monthly issue features an interview on its cover
+286	Regular printed accounts of recent public events	A front page headline catches a commuter's eye
+287	Preparing written works for sale and distribution	An editor sends a finished manuscript to the printer
+288	Sound transmitted wirelessly to receivers	A listener tunes the dial to a local FM station
+289	Large urban settlements with dense populations	Commuters pass apartment towers and a busy downtown
+290	Arid regions receiving very little precipitation	Sand dunes stretch across a landscape with scarce vegetation
+291	Inland bodies of standing water surrounded by land	A canoe crosses a still freshwater basin near a wooded shore
+292	High natural elevations rising above surrounding land	Snow caps a rugged range of peaks
+293	Determining a route and maintaining a course	A sailor checks the compass against a chart
+294	Vast connected bodies of salt water covering the planet	Tides and currents move across the Pacific and Atlantic
+295	Regions legally set aside to preserve wildlife and landscapes	Rangers patrol the boundary of a national park
+296	Natural flowing waterways that carry water to the sea	A tributary joins the main channel above the delta
+297	Rooms and passages located beneath the surface	A tunnel opens into a cavern below the street
+298	Settlements larger than villages but smaller than cities	A local council meets beside a modest main street
+299	Small rural settlements surrounded by countryside	Cottages cluster around a church and a shared well
+300	Research aimed at increasing the length of human life	A laboratory investigates how to slow the aging process
+301	A recurring state of rest with reduced awareness	Dreams occur while someone lies in bed at night
+302	Attractive appearance and practices for enhancing it	A stylist recommends cosmetics and a skincare routine
+303	Products taken to add nutrients to a regular diet	A shopper buys fish oil capsules and protein powder
+304	Substances taken with the aim of improving cognition	A student reads about compounds claimed to boost memory
+305	Essential organic micronutrients needed in small amounts	A deficiency of ascorbic acid can cause scurvy
+306	Triangular diagrams showing recommended proportions of food groups	A classroom chart puts grains at the base and sweets near the tip
+307	Sustained movement that raises breathing and heart rate	A brisk jog improves cardiovascular endurance
+308	Strength movements that rely on a person's own mass	A workout includes pushups, pullups and planks
+309	Devices used to train strength or endurance	A gym contains treadmills and resistance machines
+310	Long walks along trails through natural landscapes	A backpacker follows a marked route to a ridge
+311	A system of controlled movements focused on core stability	An instructor guides a reformer session with careful breathing
+312	Moving on foot with both feet briefly airborne	A marathon participant adjusts pace before the finish
+313	A Chinese discipline of slow flowing martial movements	A group practices gentle forms in a park at sunrise
+314	Building strength by lifting external loads	An athlete performs squats with a barbell
+315	A tradition combining physical postures, breath and meditation	A class moves from downward dog into a standing pose
+316	Practices that maintain cleanliness and prevent disease	Someone washes their hands before preparing a meal
+317	Removing dirt and stains from surfaces	A worker mops the floor and wipes down counters
+318	Daily care that keeps teeth and gums clean	A dentist demonstrates brushing and flossing to remove plaque
+319	Services for preventing and treating illness	A patient arranges a medical appointment through a clinic
+320	Facilities for admitting and treating sick or injured people	Nurses make their rounds on an inpatient ward
+321	Preventing injuries and hazards for people on the job	An inspector checks harnesses and hard hats at a site
+322	Companies that develop, test and sell medicines	A firm awaits approval for its new drug
+323	Healing practices outside conventional clinical care	A practitioner offers herbal remedies and acupuncture
+324	Designing, operating and flying aircraft	A pilot requests clearance before takeoff
+325	Acts that break the law and are punished	Detectives investigate a burglary downtown
+326	Teaching and learning in schools and colleges	A teacher prepares lessons for a new term
+327	Preparing meals with heat and ingredients	Someone simmers a sauce and seasons the stew
+328	Pursuing wild game for food or sport	A tracker waits in a blind for deer
+329	Sending astronauts beyond the atmosphere	A crew docks its capsule with an orbiting station
+330	Buying and selling goods between nations	Merchants negotiate tariffs on imported cloth
+331	Going to distant places for leisure or work	A backpacker books hostels across several countries
+332	Exploring below the surface with breathing gear	Someone checks a regulator before descending to a reef
+333	Protecting wild habitats and species from loss	Rangers restore a wetland for endangered birds
+334	Contamination of air, water or soil	Factory smoke and oil slicks spoil a river
+335	Living creatures that move, feed and reproduce	A fox and an owl search for prey at night
+336	Materials from the earth that people use	Timber, fresh water and minerals support a region
+337	Green organisms that grow by photosynthesis	A fern unfurls its leaves beside a mossy oak
+338	Long term patterns of weather in a region	Decades of records show warmer winters and shifting monsoons
+339	The vast region beyond our atmosphere	A probe drifts past distant planets and stars
+340	Working for wages under a contract	An applicant signs an offer and starts a new job
+341	The place where a person or family lives	Someone unlocks the front door and settles on the couch
+342	Animals kept for companionship	A girl feeds her cat and walks her puppy
+343	Running a company to earn a profit	An owner meets suppliers and reviews quarterly sales
+344	Basic systems such as roads, bridges and power grids	A city repairs its water mains and bridges
+345	Currency used to pay for things	A cashier counts coins and banknotes
+346	Buying, selling and renting land and houses	An agent shows a couple an open house
+347	Sending signals and calls over long distances	Engineers install a cell tower and fiber cables
+348	Erecting buildings and other structures	A crane lifts steel beams over the foundation
+349	Power obtained from fuels, sunlight or wind	Turbines and solar panels supply a village
+350	Extinguishing blazes and rescuing people	A crew unrolls a hose outside a burning house
+351	Managing woodlands and harvesting timber	A ranger marks mature pines for felling
+352	Devices with moving parts that perform work	Gears and pistons turn inside an engine
+353	Making goods at scale in factories	An assembly line turns out thousands of parts
+354	Promoting products to potential customers	A team plans an advertising campaign for a new soda
+355	Shaping steel and other alloys	A smith welds and grinds an iron bracket
+356	Extracting ore and coal from underground	Workers descend a shaft to dig for copper
+357	Installing and repairing water pipes and drains	Someone fixes a leaking faucet and unclogs a sink
+358	Handheld implements for doing work	A hammer, wrench and saw hang on a pegboard
+359	Electronic gadgets bought for everyday use	A shopper compares headphones, tablets and televisions
+360	Shared passenger services such as buses and subways	Commuters tap their cards and board the bus
+361	Moving passengers and freight on tracks	A locomotive pulls carriages out of the station
+362	Moving people and goods by cars and trucks	A trucker hauls cargo along the highway
+363	Carrying cargo by sea	Containers are loaded onto a vessel at the port
+364	A sandbox game of mining and placing cubes	A player builds a shelter from blocks before creepers appear
+365	Making or repairing things yourself	A homeowner builds a bookshelf over the weekend
+366	Spending little and avoiding waste	A family clips coupons and mends old clothes
+367	Smartphones running the operating system made by Google	Someone installs a custom launcher on a Samsung Galaxy
+368	Dressing up as fictional characters	A fan sews an anime costume for a convention
+369	Calming the mind through focused attention	A person sits in silence and follows the breath
+370	Putting savings into assets to earn returns	Someone buys shares and bonds for retirement
+371	Sony's console released in 2006	A gamer inserts a Blu-ray into an old Sony console
+372	A 2012 Treyarch shooter set partly in 2025	A player earns scorestreaks on the map Nuketown
+373	A malt spirit aged in oak casks in the Highlands	A distiller on Islay samples a peaty single malt
+374	A classic game about zoning and running a town	A player places power plants and residential zones as mayor
+375	A folding game handheld with a glasses-free stereoscopic screen	Someone slides up the depth control while playing Mario Kart 7
+376	Short conference lectures on ideas worth spreading	A speaker on a red circular carpet shares one big idea
+377	Miniature battles between fantasy or science fiction armies	A hobbyist paints Space Marines before a battle
+378	Playing rhythms on percussion with sticks or hands	Someone practices paradiddles on a snare
+379	A betting card contest of bluffing and hand rankings	A player goes all in holding a pair of aces
+380	The mythology and history of Tamriel	A fan explains the Daedric princes and the fall of the Dwemer
+381	Single-speed cycles whose pedals always turn with the wheel	A courier skids to a stop without coasting
+382	Open source software for publishing blogs and websites	A blogger installs a new theme and plugins
+383	Andrew Hussie's online saga about kids and a universe-ending game	Four friends and grey trolls chat online while playing Sburb
+384	A dark humor strip with stick figures at explosm.net	Crude stick figures trade offensive jokes in a daily strip
+385	The English football club that plays at Old Trafford	Fans in red cheer as Rooney scores at Old Trafford
+386	Mock combat with replica guns firing plastic pellets	Teams in camouflage shoot plastic pellets at each other
+387	A Capcom series about slaying giant beasts for gear	Players carve scales from a slain Rathalos to forge armor
+388	A fantasy online role-playing title by Trion Worlds	A player closes planar tears in the land of Telara
+389	Raising fish and vegetables together in one water loop	Tilapia waste feeds lettuce in a recirculating tank
+390	Breaking into digital systems by exploiting flaws	An intruder exploits a flaw to gain root access
+391	The art of beautiful decorative handwriting	An artist dips a nib in ink and draws elegant letters
+392	Getting rid of unneeded belongings	Someone empties a closet and donates old clothes
+393	An electro house style with intricate, chopped bass lines	A producer glitches rapid synth cuts into an electro house drop
+394	Fast, hypnotic electronic dance sound that grew out of Goa	Dancers move to layered acid synths at a forest rave
+395	Experimental electronic sound associated with Warp Records	A listener plays albums by Aphex Twin and Autechre
+396	Image-Line's digital audio workstation	A beatmaker programs patterns in the step sequencer and piano roll
+397	Eating plans that limit bread, sugar and starch	Someone swaps pasta for eggs, meat and leafy greens
+398	Finishing a game as quickly as possible	A runner uses glitches to beat a Mario game in record time
+399	Living room computers for watching films and recorded shows	Someone builds a quiet media box running Kodi by the television
+400	Collecting minerals and gems from the wild	A collector cracks open geodes in the desert
+401	Kurt Cobain's grunge group from Aberdeen, Washington	A trio plays Smells Like Teen Spirit on stage
+402	Going without food for a set period	A person skips meals from dawn until sunset
+403	A weekly audio show about open source operating systems	Two hosts review a new Ubuntu release for listeners
