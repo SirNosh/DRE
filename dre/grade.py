@@ -1,8 +1,7 @@
-"""Deterministic exact-answer checker used to score solver replies.
+"""Deterministic exact-answer checker.
 
-LaTeX fractions, roots, powers, multiple values, thousands separators and
-units are converted to sympy expressions. Two answers match when their value
-sets agree to 40 significant digits.
+Converts LaTeX fractions, roots, powers, units and multiple values to sympy
+expressions and compares answer sets to 40 significant digits.
 """
 from __future__ import annotations
 
@@ -20,7 +19,7 @@ TRANSFORMS = standard_transformations + (implicit_multiplication_application, co
 
 
 def _group(s: str, i: int) -> tuple[str, int]:
-    """s[i] opens a {...} group: return its content and the index after it."""
+    """Return the contents of the {...} group starting at s[i] and the end index."""
     depth, j = 0, i
     while True:
         depth += {"{": 1, "}": -1}.get(s[j], 0)
@@ -30,7 +29,7 @@ def _group(s: str, i: int) -> tuple[str, int]:
 
 
 def _py(s: str) -> str:
-    """LaTeX fractions, roots and groups to Python syntax."""
+    """Convert LaTeX fractions, roots and groups to Python syntax."""
     out, i = [], 0
     while i < len(s):
         if s.startswith("\\frac", i):
@@ -51,22 +50,21 @@ def _py(s: str) -> str:
 
 
 def _split(s: str) -> list[str]:
-    """Split at commas outside brackets."""
+    """Split on commas outside brackets."""
     parts, depth, start = [], 0, 0
-    for i, c in enumerate(s):
-        depth += (c in "{([") - (c in "})]")
-        if c == "," and depth == 0:
+    for i, char in enumerate(s):
+        depth += (char in "{([") - (char in "})]")
+        if char == "," and depth == 0:
             parts.append(s[start:i])
             start = i + 1
     return parts + [s[start:]]
 
 
-def values(ans: str | None) -> list | None:
-    """An answer as a list of exact sympy values (several for a multiple-value
-    answer); None if unreadable."""
-    if not ans:
+def values(answer: str | None) -> list | None:
+    """Parse an answer as a list of sympy values; None if unreadable."""
+    if not answer:
         return None
-    s = ans.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac").replace("\\boxed", "")
+    s = answer.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac").replace("\\boxed", "")
     for token in ("\\left", "\\right", "\\displaystyle", "\\!", "\\,", "\\;", "\\:", "\\ ", "$"):
         s = s.replace(token, "")
     s = re.sub(r"\\(?:text|mathrm)\{\s*(?:and|or)\s*\}", ",", s)
@@ -74,9 +72,9 @@ def values(ans: str | None) -> list | None:
     s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)
     s = re.sub(r"\b(?:and|or)\b", ",", s)
     s = re.sub(r"√\s*(\d+|\w|\([^()]*\))", r"sqrt(\1)", s)
-    for a, b in (("\\cdot", "*"), ("\\times", "*"), ("×", "*"), ("·", "*"), ("−", "-"),
-                 ("\\pi", "pi"), ("±", "\\pm"), ("^", "**")):
-        s = s.replace(a, b)
+    for old, new in (("\\cdot", "*"), ("\\times", "*"), ("×", "*"), ("·", "*"), ("−", "-"),
+                     ("\\pi", "pi"), ("±", "\\pm"), ("^", "**")):
+        s = s.replace(old, new)
     out = []
     try:
         for part in _split(s.strip().rstrip(".")):
@@ -85,10 +83,10 @@ def values(ans: str | None) -> list | None:
             while any("\\pm" in v for v in variants):
                 variants = [w for v in variants for w in (v.replace("\\pm", "+", 1), v.replace("\\pm", "-", 1))]
             for variant in variants:
-                x = parse_expr(_py(variant), transformations=TRANSFORMS)
-                if not isinstance(x, sympy.Expr) or x.free_symbols:
+                value = parse_expr(_py(variant), transformations=TRANSFORMS)
+                if not isinstance(value, sympy.Expr) or value.free_symbols:
                     return None
-                out.append(x)
+                out.append(value)
     except Exception:
         return None
     return out or None
@@ -101,22 +99,22 @@ def _same(x, y) -> bool:
         return False
 
 
-def correct(pred: str, gold: str) -> bool:
+def correct(prediction: str, gold: str) -> bool:
     """True when predicted and gold value sets agree."""
-    p, g = values(pred), values(gold)
-    if not p or not g or len(p) != len(g):
+    pred, gold_values = values(prediction), values(gold)
+    if not pred or not gold_values or len(pred) != len(gold_values):
         return False
-    left = list(p)
-    for y in g:
-        k = next((i for i, x in enumerate(left) if _same(x, y)), None)
-        if k is None:
+    left = list(pred)
+    for target in gold_values:
+        index = next((i for i, value in enumerate(left) if _same(value, target)), None)
+        if index is None:
             return False
-        left.pop(k)
+        left.pop(index)
     return True
 
 
 def boxes(text: str) -> list[str]:
-    """The contents of every \\boxed{...} in the text, in order."""
+    """Contents of every \\boxed{...}, in order."""
     out, i = [], text.find("\\boxed{")
     while i >= 0:
         try:
@@ -129,24 +127,19 @@ def boxes(text: str) -> list[str]:
 
 
 def conclusion(reasoning: str) -> str:
-    """The last line of the thinking, or the last $...$ formula on it."""
-    lines = [s for s in reasoning.splitlines() if s.strip()]
-    maths = re.findall(r"\$([^$]+)\$", lines[-1]) if lines else []
-    return maths[-1] if maths else (lines[-1] if lines else "")
+    """The last line of the thinking, or its last $...$ formula."""
+    lines = [line for line in reasoning.splitlines() if line.strip()]
+    formulas = re.findall(r"\$([^$]+)\$", lines[-1]) if lines else []
+    return formulas[-1] if formulas else (lines[-1] if lines else "")
 
 
 def grade(record: dict, gold: str) -> bool:
-    """Score one reply against its answer key.
-
-    The final boxed answer must match. When the model boxed each value of a
-    multiple-value answer separately, the last boxes are joined. A run with no
-    box still counts when it ended its thinking and the thinking's final line
-    states the right answer.
-    """
-    b = boxes(record["content"])
-    if not b:
+    """Score a solver reply against its answer key."""
+    boxed = boxes(record["content"])
+    if not boxed:
         return bool(record["content"]) and correct(conclusion(record["reasoning"]), gold)
-    pred, n = b[-1], len(values(gold) or [])
-    if len(values(pred) or []) < n:
-        pred = ", ".join(b[-n:])
-    return correct(pred, gold)
+    predicted = boxed[-1]
+    count = len(values(gold) or [])
+    if len(values(predicted) or []) < count:
+        predicted = ", ".join(boxed[-count:])
+    return correct(predicted, gold)

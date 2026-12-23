@@ -3,106 +3,78 @@ from __future__ import annotations
 
 import os
 
-from .common import LAYER_INDICES, MODEL_ID
+from .common import LAYERS, MODEL_ID
 
 
-class QwenModel:
-    """Qwen3.5-9B loaded in bf16 for inference.
-
-    Qwen3.5-9B has untied input/output embeddings: `lm_head` is the output
-    embedding matrix. `model.model` is the decoder stack; hooks on its layers
-    expose the residual-stream states after each block.
-    """
-
+class Qwen:
     def __init__(self, model_id: str | None = None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
-        model_id = model_id or MODEL_ID
-        self.tok = AutoTokenizer.from_pretrained(model_id)
+        self.tok = AutoTokenizer.from_pretrained(model_id or MODEL_ID)
         device = os.environ.get("DRE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
         self.device = torch.device(device)
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16)
+        self.model = AutoModelForCausalLM.from_pretrained(model_id or MODEL_ID, dtype=torch.bfloat16)
         self.model = self.model.to(self.device).eval()
         self.model.requires_grad_(False)
         self.base = self.model.model
         self.pad_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
+        config = self.model.config
+        self.hidden_size = getattr(config, "hidden_size", None) or config.text_config.hidden_size
 
     def encode(self, text: str) -> list[int]:
         return self.tok(text, add_special_tokens=False)["input_ids"]
 
-    def chat_ids(self, content: str, enable_thinking: bool = False) -> list[int]:
-        """Token ids of a user message in Qwen's chat template."""
+    def chat_ids(self, content: str, thinking: bool = False, suffix: str = "") -> list[int]:
+        """Chat-template token ids for one user message."""
         text = self.tok.apply_chat_template(
             [{"role": "user", "content": content}],
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=enable_thinking,
+            enable_thinking=thinking,
         )
-        return self.encode(text)
+        return self.encode(text + suffix)
 
-    def _batches(self, seqs: list[list[int]], bs: int):
-        for start in range(0, len(seqs), bs):
-            batch = seqs[start:start + bs]
+    def _batches(self, sequences: list[list[int]], batch_size: int):
+        for start in range(0, len(sequences), batch_size):
+            batch = sequences[start:start + batch_size]
             width = max(map(len, batch))
             ids = self.torch.full((len(batch), width), self.pad_id, dtype=self.torch.long, device=self.device)
             mask = self.torch.zeros((len(batch), width), dtype=self.torch.long, device=self.device)
-            for row, seq in enumerate(batch):
-                ids[row, :len(seq)] = self.torch.tensor(seq, dtype=self.torch.long, device=self.device)
-                mask[row, :len(seq)] = 1
+            for row, sequence in enumerate(batch):
+                ids[row, :len(sequence)] = self.torch.tensor(sequence, dtype=self.torch.long, device=self.device)
+                mask[row, :len(sequence)] = 1
             yield ids, mask
 
-    def last_hidden(self, seqs: list[list[int]], bs: int = 64):
-        """Final normed hidden state of the last token of every right-padded sequence."""
+    def yes_minus_no(self, sequences: list[list[int]], yes_id: int, no_id: int, batch_size: int = 32):
+        """log p(Yes) - log p(No) at the first answer token, as a numpy array."""
         torch = self.torch
-        rows = []
-        for ids, mask in self._batches(seqs, bs):
-            lengths = mask.sum(1)
+        values = []
+        for ids, mask in self._batches(sequences, batch_size):
             with torch.no_grad():
-                hidden = self.base(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
-            index = torch.arange(len(ids), device=self.device)
-            rows.append(hidden[index, lengths - 1].float().cpu())
-        return torch.cat(rows)
+                last = self.base(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
+                rows = torch.arange(len(ids), device=self.device)
+                hidden = last[rows, mask.sum(1) - 1]
+                logprobs = torch.log_softmax(self.model.lm_head(hidden).float(), dim=-1)
+            values.append((logprobs[:, yes_id] - logprobs[:, no_id]).cpu())
+        return torch.cat(values).numpy()
 
-    def logprobs_at(self, hidden, cols: list[int], chunk: int = 128):
-        """log-softmax of the LM head at the given vocabulary columns."""
+    def mean_hidden(self, sequences: list[list[int]], batch_size: int = 32):
+        """Mean-pooled activations after layers 8..31, as 24 CPU tensors [N, hidden]."""
         torch = self.torch
-        cols = torch.tensor(cols, dtype=self.torch.long, device=self.device)
-        out = []
-        for start in range(0, len(hidden), chunk):
-            logits = self.model.lm_head(hidden[start:start + chunk].to(self.device)).float()
-            logprobs = torch.log_softmax(logits, dim=-1)
-            out.append(logprobs[:, cols].cpu())
-        return torch.cat(out)
-
-    def mean_layers(self, seqs: list[list[int]], layers=LAYER_INDICES, bs: int = 64):
-        """Mean-pooled activations after each requested decoder block.
-
-        `layers` are zero-based block indices: applying block 7 produces the
-        state after layer 8. Padding is excluded from each mean. Returns
-        {block_index: CPU float32 tensor [n_sequences, hidden_size]}.
-        """
-        torch = self.torch
-        captured = {layer: [] for layer in layers}
-        for ids, mask in self._batches(seqs, bs):
-            mask_f = mask.unsqueeze(-1).float()
+        chunks = [[] for _ in LAYERS]
+        for ids, mask in self._batches(sequences, batch_size):
+            with torch.no_grad():
+                out = self.base(
+                    input_ids=ids,
+                    attention_mask=mask,
+                    use_cache=False,
+                    output_hidden_states=True,
+                )
+            weights = mask.float().unsqueeze(-1)
             lengths = mask.sum(1, keepdim=True).float()
-            hooks = []
-
-            def hook(_module, _inputs, output, layer):
-                hidden = output[0] if isinstance(output, tuple) else output
-                pooled = (hidden.float() * mask_f).sum(1) / lengths
-                captured[layer].append(pooled.detach().cpu())
-
-            for layer in layers:
-                hooks.append(self.base.layers[layer].register_forward_hook(
-                    lambda mod, inp, out, layer=layer: hook(mod, inp, out, layer)
-                ))
-            try:
-                with torch.no_grad():
-                    self.base(input_ids=ids, attention_mask=mask, use_cache=False)
-            finally:
-                for handle in hooks:
-                    handle.remove()
-        return {layer: torch.cat(captured[layer]) for layer in layers}
+            for index, hidden in enumerate(out.hidden_states[8:32]):
+                pooled = (hidden.float() * weights).sum(1) / lengths
+                chunks[index].append(pooled.cpu())
+        return [torch.cat(batch) for batch in chunks]

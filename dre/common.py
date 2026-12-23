@@ -1,43 +1,33 @@
-"""Paths, model settings, paper prompts, data loaders and the chat client."""
+"""Settings, exact paper prompts, data files and the chat API client."""
 from __future__ import annotations
 
-import csv
 import hashlib
-import http.client
 import json
 import os
 import re
-import sys
-import threading
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
+
+import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = Path(os.environ.get("DRE_OUT") or ROOT / "out")
 
-# The local Qwen3.5-9B weights/tokenizer used for output embeddings, output
-# probabilities and hidden states. It can be a Hugging Face repo id or a path.
 MODEL_ID = os.environ.get("DRE_MODEL", "Qwen/Qwen3.5-9B")
-
-# Generation is served by an OpenAI-compatible chat endpoint (for example a
-# local vLLM server). The report uses Qwen3.5-9B in its default thinking mode.
 API_URL = os.environ.get("DRE_API_URL", "http://localhost:8000/v1/chat/completions")
 API_MODEL = os.environ.get("DRE_API_MODEL", MODEL_ID)
+WORKERS = max(1, int(os.environ.get("DRE_WORKERS", "16")))
 
 PROBLEM_IDS = (1, 3, 5, 7, 10, 13, 14, 17, 18, 20)
 SUBJECTS = ("number theory", "algebra", "combinatorics", "probability")
 N_ATTEMPTS = 10
 N_WORDS = 600
 MAX_TOKENS = 81920
-# Blocks 8..31, counted from 1. Stored as zero-based decoder indices: applying
-# block 7 produces the hidden state after layer 8.
-LAYER_INDICES = tuple(range(7, 31))
-N_LAYERS = len(LAYER_INDICES)
+# Hidden states after layers 8..31 (1-based).
+LAYERS = tuple(range(7, 31))
 
-# Qwen3.5-9B model card: thinking mode for general/competition math tasks.
+# Qwen3.5-9B model card: thinking mode for general and competition math tasks.
 CARD = {
     "temperature": 1.0,
     "top_p": 0.95,
@@ -47,8 +37,10 @@ CARD = {
     "repetition_penalty": 1.0,
     "max_tokens": MAX_TOKENS,
 }
+# The model card's prompt for math tasks.
 CARD_MATH = "Please reason step by step, and put your final answer within \\boxed{}."
 
+# Appendix B: LOGIC EXTRACTOR.
 LOGIC_PROMPT = """Here is a math problem, its answer, and an official solution:
 {question}
 Answer: {answer}
@@ -61,6 +53,7 @@ Reply in this format:
 LOGIC: <the logic>
 KIND: <one word>"""
 
+# Appendix B: QUESTION REWRITER. {excepts} is empty in this protocol.
 REWRITE_PROMPT = """Here is a math problem and the logic behind its solution:
 {question}
 Logic: {logic}
@@ -77,8 +70,7 @@ QUESTION: <the new question>
 WORK: <your calculation, step by step>
 ANSWER: <the exact final answer to the new question. It does not have to be a whole number: leave fractions, square roots and other exact forms as they are>"""
 
-# Appendix B: appended to the rewritten question, but not to the original HMMT
-# questions or to the rewriter prompt.
+# Appendix B: appended to every rewritten question (not to original HMMT ones).
 INSTRUCTION = (
     "Treat the problem as a self-contained abstract task, using only the explicitly stated rules and constraints, "
     "without introducing any additional assumptions or domain-specific knowledge from the surrounding narrative."
@@ -86,8 +78,7 @@ INSTRUCTION = (
 
 
 def solve_prompt(question: str, logic: str | None = None, rewritten: bool = True) -> str:
-    """The solver sees the question, the abstract-task instruction if rewritten,
-    the math answer-format line, and optionally the extracted solution logic."""
+    """Question, self-contained-task instruction for rewrites, math line, optional hint."""
     text = question
     if rewritten:
         text += "\n\n" + INSTRUCTION
@@ -97,10 +88,6 @@ def solve_prompt(question: str, logic: str | None = None, rewritten: bool = True
     return text
 
 
-def workers() -> int:
-    return max(1, int(os.environ.get("DRE_WORKERS", "16")))
-
-
 def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -108,7 +95,7 @@ def read_jsonl(path: Path) -> list[dict]:
 def write_jsonl(path: Path, rows: list[dict]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
 
 def read_json(path: Path):
@@ -118,174 +105,121 @@ def read_json(path: Path):
 def write_json(path: Path, value, indent: int | None = None) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=indent), encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=indent), encoding="utf-8")
 
 
 def load_problems() -> list[dict]:
-    """The ten HMMT February 2025 problems with their official solution text."""
-    solutions = {r["problem_idx"]: r["solution"] for r in read_jsonl(DATA / "official_solutions.jsonl")}
+    """The ten HMMT February 2025 problems with official answers and solutions."""
+    solutions = {row["problem_idx"]: row["solution"] for row in read_jsonl(DATA / "official_solutions.jsonl")}
     rows = read_jsonl(DATA / "problems.jsonl")
-    assert [r["problem_idx"] for r in rows] == list(PROBLEM_IDS)
-    return [{**r, "solution": solutions[r["problem_idx"]]} for r in rows]
+    assert [row["problem_idx"] for row in rows] == list(PROBLEM_IDS)
+    return [{**row, "solution": solutions[row["problem_idx"]]} for row in rows]
 
 
 def load_settings() -> dict[int, str]:
-    """The 404 settings kept after filtering, keyed by sid."""
+    """The 404 kept settings, keyed by sid 0..403."""
     rows = read_jsonl(DATA / "settings.jsonl")
-    assert [r["sid"] for r in rows] == list(range(404))
-    return {r["sid"]: r["phrase"] for r in rows}
+    assert [row["sid"] for row in rows] == list(range(404))
+    return {row["sid"]: row["phrase"] for row in rows}
 
 
 def load_descriptions() -> list[dict]:
-    """Two descriptions (A and B) for each of the 404 settings, in sid order."""
-    with (DATA / "descriptions.tsv").open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    for r in rows:
-        r["sid"] = int(r["sid"])
-    assert [r["sid"] for r in rows] == list(range(404))
+    """The two descriptions A and B for each of the 404 settings, in sid order."""
+    import csv
+
+    with (DATA / "descriptions.tsv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file, delimiter="\t"))
+    for row in rows:
+        row["sid"] = int(row["sid"])
+    assert [row["sid"] for row in rows] == list(range(404))
     return rows
 
 
 def load_tasks() -> list[dict]:
-    """Forty math and sixteen number-bearing nonmath matched tasks per subject."""
-    with (DATA / "tasks.tsv").open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    rows = [r for r in rows if r["group"] in {"math", "matched"}]
+    """40 math and 16 number-bearing nonmath tasks per subject (224 total)."""
+    import csv
+
+    with (DATA / "tasks.tsv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file, delimiter="\t"))
     assert len(rows) == 224
     for subject in SUBJECTS:
-        assert sum(r["group"] == "math" and r["subject"] == subject for r in rows) == 40
-        assert sum(r["group"] == "matched" and r["subject"] == subject for r in rows) == 16
+        assert sum(row["group"] == "math" and row["subject"] == subject for row in rows) == 40
+        assert sum(row["group"] == "matched" and row["subject"] == subject for row in rows) == 16
     return rows
 
 
 def fields(text: str, names: list[str]) -> dict | None:
-    """Split a 'NAME: value' reply into its fields (markdown bold allowed).
-
-    Returns None if any requested field is missing or empty.
-    """
+    """Parse 'NAME: value' lines (markdown bold allowed); None if a field is missing."""
     parts = re.split(r"^[*#\s]*(%s)[*\s]*:[*]*" % "|".join(names), text, flags=re.M)
-    got = {k: v.strip() for k, v in zip(parts[1::2], parts[2::2])}
-    return got if all(got.get(n) for n in names) else None
-
-
-# ---------------- OpenAI-compatible chat endpoint ----------------
-
-_CALLS = threading.BoundedSemaphore(int(os.environ.get("DRE_MAX_CONCURRENT", "199")))
-
-
-class StreamError(Exception):
-    pass
-
-
-def _seed(key: str) -> int:
-    return int(hashlib.sha256(key.encode()).hexdigest()[:8], 16)
-
-
-def _api_key() -> str | None:
-    key = os.environ.get("DRE_API_KEY")
-    if key:
-        return key
-    token_file = os.environ.get("HF_TOKEN_FILE")
-    if token_file:
-        return Path(token_file).read_text(encoding="utf-8").strip()
-    return None
-
-
-def _headers() -> dict:
-    headers = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (research-client)"}
-    key = _api_key()
-    if key:
-        headers["Authorization"] = "Bearer " + key
-    return headers
-
-
-def _read_stream(response) -> dict:
-    """Put a streamed chat completion back into the shape of an unstreamed one."""
-    content, reasoning, finish, usage, model = [], [], None, None, None
-    for raw in response:
-        line = raw.decode("utf-8").strip()
-        if not line.startswith("data:"):
-            continue
-        data = line[5:].strip()
-        if data == "[DONE]":
-            break
-        d = json.loads(data)
-        if d.get("error"):
-            raise StreamError(str(d["error"]))
-        model = d.get("model") or model
-        usage = d.get("usage") or usage
-        for choice in d.get("choices") or []:
-            delta = choice.get("delta") or {}
-            content.append(delta.get("content") or "")
-            reasoning.append(delta.get("reasoning_content") or delta.get("reasoning") or "")
-            finish = choice.get("finish_reason") or finish
-    if finish is None:
-        raise StreamError("stream ended without a finish reason")
-    return {
-        "choices": [{
-            "message": {"content": "".join(content), "reasoning": "".join(reasoning)},
-            "finish_reason": finish,
-        }],
-        "usage": usage,
-        "model": model,
-    }
+    got = {key: value.strip() for key, value in zip(parts[1::2], parts[2::2])}
+    return got if all(got.get(name) for name in names) else None
 
 
 def chat(prompt: str, key: str) -> dict:
-    """One generation with the model card's settings.
-
-    Replies are cached under OUT/calls by a hash of the whole request, so a
-    rerun reuses identical calls and never serves a changed request an old
-    reply. The seed depends only on the logical key.
-    """
+    """One thinking-mode generation, cached by a hash of the whole request."""
     body = json.dumps({
         "model": API_MODEL,
         "messages": [{"role": "user", "content": prompt}],
-        "seed": _seed(key),
+        "seed": int(hashlib.sha256(key.encode()).hexdigest()[:8], 16),
         **CARD,
-    }, sort_keys=True).encode()
-    path = OUT / "calls" / (hashlib.sha256(body).hexdigest()[:32] + ".json")
-    if path.exists():
-        return read_json(path)
+    }, sort_keys=True)
+    cache = OUT / "calls" / (hashlib.sha256(body.encode()).hexdigest()[:32] + ".json")
+    if cache.exists():
+        return read_json(cache)
 
-    send = json.dumps({
-        **json.loads(body),
-        "stream": True,
-        "stream_options": {"include_usage": True},
-    }).encode()
-    request = urllib.request.Request(API_URL, send, headers=_headers())
-    response = None
-    for attempt, wait in enumerate((0, 60)):
-        if wait:
-            time.sleep(wait)
+    headers = {"Content-Type": "application/json"}
+    token = os.environ.get("DRE_API_KEY")
+    if not token and os.environ.get("HF_TOKEN_FILE"):
+        token = Path(os.environ["HF_TOKEN_FILE"]).read_text(encoding="utf-8").strip()
+    if token:
+        headers["Authorization"] = "Bearer " + token
+
+    request = {**json.loads(body), "stream": True, "stream_options": {"include_usage": True}}
+    for attempt in range(2):
         try:
-            with _CALLS, urllib.request.urlopen(request, timeout=7200) as r:
-                response = _read_stream(r)
+            content, reasoning, finish, usage, model = [], [], None, None, None
+            with requests.post(API_URL, json=request, headers=headers, stream=True,
+                               timeout=(30, 7200)) as response:
+                response.raise_for_status()
+                for raw in response.iter_lines(decode_unicode=True):
+                    if not raw or not raw.startswith("data:"):
+                        continue
+                    data = raw[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    event = json.loads(data)
+                    if event.get("error"):
+                        raise RuntimeError(str(event["error"]))
+                    model = event.get("model") or model
+                    usage = event.get("usage") or usage
+                    for choice in event.get("choices") or []:
+                        delta = choice.get("delta") or {}
+                        content.append(delta.get("content") or "")
+                        reasoning.append(delta.get("reasoning_content") or delta.get("reasoning") or "")
+                        finish = choice.get("finish_reason") or finish
+            if finish is None:
+                raise RuntimeError("stream ended without a finish reason")
             break
-        except urllib.error.HTTPError as e:
-            if e.code != 429 and e.code < 500:
-                raise RuntimeError(f"{key}: HTTP {e.code} {e.read()[:500]!r}") from None
-            print(f"{key}: HTTP {e.code}, will retry", file=sys.stderr, flush=True)
-        except (OSError, http.client.HTTPException, StreamError) as e:
-            print(f"{key}: {e!r}, will retry", file=sys.stderr, flush=True)
-    if response is None:
-        raise RuntimeError(f"{key}: no reply after 2 tries")
+        except Exception as error:
+            if attempt == 1:
+                raise
+            print(f"{key}: {error!r}; retrying in 60s", flush=True)
+            time.sleep(60)
 
-    choice = response["choices"][0]
-    content = choice["message"].get("content") or ""
-    reasoning = choice["message"].get("reasoning_content") or choice["message"].get("reasoning") or ""
-    if "</think>" in content:  # some providers leave the thinking inline
-        reasoning, content = content.split("</think>", 1)
-        reasoning = reasoning.replace(" thinking", "")
+    content_text = "".join(content)
+    reasoning_text = "".join(reasoning)
+    if "response" in content_text:  # some servers leave the thinking inline
+        reasoning_text, content_text = content_text.split("response", 1)
+        reasoning_text = reasoning_text.replace("", "")
     record = {
         "key": key,
         "prompt": prompt,
-        "reasoning": reasoning.strip(),
-        "content": content.strip(),
-        "finish": choice.get("finish_reason"),
-        "usage": response.get("usage"),
-        "model": response.get("model"),
+        "reasoning": reasoning_text.strip(),
+        "content": content_text.strip(),
+        "finish": finish,
+        "usage": usage,
+        "model": model,
     }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8", newline="\n")
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
     return record
